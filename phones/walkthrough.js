@@ -4,10 +4,13 @@ export default async function walk(slow = 1, step = () => {}) {
   const until = async (f, what) => { for (let i = 0; i < 160 * slow; i++) { const r = f(); if (r) return r; await nap(50) } throw new Error('never saw: ' + what) }
   const button = (text) => all('button').find((b) => b.offsetParent && b.textContent.startsWith(text))
   const tap = async (el, what) => {
-    need(el, 'no button: ' + what); el.scrollIntoView({ block: 'center', inline: 'nearest' })
-    const place = () => { const r = el.getBoundingClientRect(); return `${Math.round(r.top)} of ${innerHeight}, scrolled ${Math.round(scrollY)}` }, inside = () => { const r = el.getBoundingClientRect(), y = r.y + r.height / 2; return el.isConnected && y > 0 && y < innerHeight }
-    const first = place(); let waits = 0; while (!inside() && waits < 60) { waits++; await nap(50) } need(inside(), `${what} never came on screen: ${first}, then ${place()}, connected ${el.isConnected}`); if (waits > 2) await step(`(waited ${waits * 50} ms for the screen to scroll to ${what})`); await nap(60)
-    const r = el.getBoundingClientRect(), at = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)
+    need(el, 'no button: ' + what)
+    // iPhones can put the page back for a moment after a script scrolls it, so scroll, let it settle, look, and say so if it takes another try
+    let r, at; for (let i = 1; i <= 8; i++) {
+      el.scrollIntoView({ block: 'center', inline: 'nearest' }); await nap(i === 1 ? 60 : 300)
+      r = el.getBoundingClientRect(); at = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); if (at) break
+      await step(`(try ${i}: ${what} at ${Math.round(r.top)} of ${innerHeight}, page at ${Math.round(scrollY)}, ${el.isConnected ? 'in' : 'not in'} the page)`)
+    }
     need(r.left >= 0 && r.right <= innerWidth + 1, `${what} is off the screen`); need(el.contains(at), `${what} is covered by ${at?.className || at?.tagName}`); need(r.height >= 24, `${what} is only ${r.height} tall`); el.click(); await nap(60)
   }
   const fits = () => need(document.documentElement.scrollWidth <= innerWidth, `page is ${document.documentElement.scrollWidth} wide on a ${innerWidth} screen`)
