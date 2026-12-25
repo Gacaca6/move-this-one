@@ -1,0 +1,90 @@
+/* A machine-marked answer sheet: one printed ink, pencil on top. Pencil means an overloaded student. */
+@font-face { font-family: Archivo; src: url(./archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap }
+:root { --paper: oklch(0.965 0.013 18); --tint: oklch(0.925 0.032 18); --line: oklch(0.8 0.075 20); --ink: oklch(0.5 0.185 22); --lead: oklch(0.3 0.014 285); --soft: oklch(0.45 0.022 300); --rub: oklch(0.86 0.02 340); color-scheme: light; --gap: clamp(1rem, 3vw, 2.5rem) }
+* { box-sizing: border-box; margin: 0 }
+[hidden] { display: none !important }
+html { -webkit-text-size-adjust: 100% }
+body { background: var(--paper); color: var(--lead); font: 430 1.0625rem/1.5 Archivo, 'Arial Narrow', sans-serif; font-stretch: 92%; min-height: 100vh; padding-left: clamp(1.5rem, 4vw, 3.75rem); overflow-x: clip; position: relative }
+/* timing marks, as on the edge of every answer sheet */
+body::before { content: ''; position: absolute; inset: 0 auto 0 0; width: clamp(.5rem, 1.4vw, 1.25rem); background: repeating-linear-gradient(var(--lead) 0 6px, transparent 6px 26px) }
+header { display: flex; justify-content: space-between; align-items: center; min-height: 3.5rem; padding-right: var(--gap); border-bottom: 1.5px solid var(--line) }
+.name { font-weight: 800; font-stretch: 110%; color: var(--ink); text-decoration: none; font-size: 1.1rem; padding: .6rem 0 }
+main { padding: 0 var(--gap) 5rem 0; outline: none }
+h1, h2, h3 { line-height: 1.08; font-stretch: 84%; letter-spacing: -.012em; text-wrap: balance }
+h1 { font-weight: 780; font-size: clamp(2rem, 1.2rem + 3.1vw, 3.6rem) }
+h2 { font-weight: 740; font-size: clamp(1.45rem, 1.1rem + 1.2vw, 2.1rem) }
+h3 { font-weight: 700; font-size: 1rem }
+p { max-width: 62ch }
+.lead { font-size: 1.2rem; line-height: 1.45 }
+.small { font-size: .94rem; color: var(--soft) }
+a { color: var(--ink); text-underline-offset: .2em }
+.hush { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.skip { position: absolute; left: -99rem; background: var(--lead); color: var(--paper); padding: .7rem 1rem; z-index: 9 } .skip:focus { left: 1rem }
+.row { display: flex; flex-wrap: wrap; gap: .6rem .9rem; align-items: center }
+button, .button { font: inherit; font-weight: 650; color: var(--ink); background: none; border: 2px solid var(--ink); border-radius: 99px; min-height: 2.75rem; padding: .45rem 1.2rem; cursor: pointer; display: inline-flex; align-items: center; transition: background .18s, color .18s, border-color .18s }
+button:hover, .button:hover { background: var(--tint) }
+button.main { background: var(--lead); border-color: var(--lead); color: var(--paper) } button.main:hover { background: var(--ink); border-color: var(--ink) }
+button.plain { border-color: transparent; padding: .3rem .1rem; text-decoration: underline; text-underline-offset: .22em; font-weight: 550; border-radius: 4px } button.plain:hover { background: none; color: var(--lead) }
+:focus-visible, .hush:focus-visible + * { outline: 3px solid var(--lead); outline-offset: 2px }
+input[type=file]:focus-visible { clip-path: none }
+
+/* opening page */
+.open { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--gap); align-items: center; padding: clamp(2rem, 6vh, 5rem) 0 }
+.pitch { display: grid; gap: 1.4rem } .open h1 { font-size: clamp(2.4rem, 1.2rem + 4.6vw, 4.9rem) }
+.sheet { justify-self: end; display: grid; gap: clamp(.35rem, .8vw, .65rem); padding: 1.4rem 1.6rem; border: 2px solid var(--ink); width: min(100%, 25rem) }
+.line { display: grid; grid-template-columns: 2.4rem repeat(5, 1fr); align-items: center; justify-items: center; color: var(--ink); padding: .12rem 0 } .line b { justify-self: start; font-size: .95rem; font-variant-numeric: tabular-nums }
+.line.full { background: var(--tint) }
+i { font-style: normal; display: grid; place-items: center; width: 1.85rem; aspect-ratio: 1; border: 1.6px solid var(--line); border-radius: 50%; color: var(--ink); font-size: .78rem; font-weight: 600 }
+i.on { background: var(--lead); border-color: var(--lead); color: transparent }
+.sheet i.on { animation: mark .35s cubic-bezier(.16, 1, .3, 1) backwards; animation-delay: calc(var(--n) * 70ms) }
+.sheet i.moves { animation: mark .35s cubic-bezier(.16, 1, .3, 1) backwards calc(var(--n) * 70ms), rub .5s ease-out forwards 1.5s }
+@keyframes mark { from { background: transparent; border-color: var(--line); transform: scale(.7) } }
+@keyframes rub { to { background: var(--rub); border-color: var(--line); color: var(--ink) } }
+.evidence { border-top: 1.5px solid var(--line); padding-top: 2.6rem; display: grid; gap: 1.1rem }
+.evidence table { border-collapse: collapse; width: 100%; max-width: 62rem; margin: .6rem 0 } .evidence th, .evidence td { text-align: left; padding: .7rem 1.2rem .7rem 0; border-bottom: 1px solid var(--line); vertical-align: middle } .evidence tbody th { font-weight: 550; width: 32% } .evidence thead th { font-weight: 750 }
+.bar { display: flex; align-items: center; gap: .6rem } .bar span { height: 1.05rem; width: calc(var(--w) * (100% - 4.2rem)); min-width: 3px; background: var(--lead); border-radius: 0 4px 4px 0 } .bar.b span { background: var(--line) } .bar b { font-variant-numeric: tabular-nums }
+
+/* form */
+.form { display: grid; gap: 1.5rem; padding-top: 2.4rem } .form h1 { font-size: clamp(2rem, 1.4rem + 2vw, 3rem) }
+.boxes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap) } .box { display: grid; gap: .6rem; align-content: start }
+.title { font-weight: 720; font-size: 1.2rem; font-stretch: 88%; padding: 0 }
+textarea { font: 450 1rem/1.5 Archivo, sans-serif; font-stretch: 90%; width: 100%; padding: .8rem .9rem; background: oklch(0.985 0.006 18); color: var(--lead); border: 2px solid var(--line); border-radius: 0; resize: vertical; tab-size: 16 } textarea::placeholder { color: var(--soft); opacity: .8 } textarea:focus-visible { outline-offset: 0 } textarea[aria-invalid] { border-color: var(--ink) }
+.wrong { color: var(--ink); font-weight: 650 } .wrong:empty { display: none }
+fieldset { border: 0; padding: 0; min-width: 0; display: grid; gap: .3rem }
+.pick { display: flex; gap: .7rem; align-items: center; cursor: pointer; min-height: 2.75rem } .pick input { appearance: none; flex: none; width: 1.5rem; height: 1.5rem; border: 2px solid var(--ink); border-radius: 50%; margin: 0; cursor: pointer } .pick input:checked { background: var(--lead); border-color: var(--lead) }
+
+/* working page */
+.meter { display: none } .route span:not(.hush) { white-space: nowrap }
+.work { display: grid; grid-template-columns: minmax(19rem, 25rem) minmax(0, 1fr); gap: 2rem var(--gap); padding-top: 1.8rem; align-items: start } .busy .work { opacity: .5; pointer-events: none }
+.verdict { display: grid; gap: 1rem } .verdict h1 { font-size: clamp(1.9rem, 1.3rem + 1.7vw, 2.7rem) }
+.rules legend { font-weight: 700; margin-bottom: .2rem } .rules { display: flex; flex-wrap: wrap; gap: 0 1.2rem } .rules legend { font-size: .94rem }
+.steps { list-style: none; padding: 0; border-top: 1.5px solid var(--line) } .step { display: grid; grid-template-columns: auto 1fr; gap: .2rem .9rem; padding: .85rem 0; border-bottom: 1.5px solid var(--line) }
+.dot { width: 2.75rem; min-height: 0; height: 2.75rem; padding: 0; justify-content: center; font-weight: 750 } .step.on .dot { background: var(--lead); border-color: var(--lead); color: var(--paper) }
+.what { font-size: 1.12rem; line-height: 1.25 } .tag { font-size: .82rem; margin-left: .5rem; color: var(--ink) } .route { font-weight: 550 } .no { display: flex; gap: 0 1.1rem; flex-wrap: wrap; font-size: .92rem } .no button { min-height: 2.2rem; color: var(--soft) }
+.to, .both { display: inline-block; width: 1.5rem; height: .62em; margin: 0 .45rem; background: var(--ink); clip-path: polygon(0 40%, 68% 40%, 68% 0, 100% 50%, 68% 100%, 68% 60%, 0 60%) } .both { clip-path: polygon(0 50%, 28% 0, 28% 40%, 72% 40%, 72% 0, 100% 50%, 72% 100%, 72% 60%, 28% 60%, 28% 100%) }
+.warn { border: 2px solid var(--ink); padding: .6rem .8rem; font-size: .96rem }
+.board { min-width: 0 } .tool { min-height: 3.1rem; display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; align-items: center; margin-bottom: .6rem }
+.week { display: grid; grid-template-columns: repeat(var(--days), minmax(5.4rem, 1fr)); grid-template-rows: auto repeat(var(--times), minmax(5.5rem, auto)); border: 2px solid var(--ink); overflow-x: auto }
+.day { grid-column: var(--d); grid-row: 1; padding: .5rem .55rem; color: var(--ink); border-bottom: 2px solid var(--ink) }
+.cell { grid-column: var(--d); grid-row: calc(var(--t) + 1); padding: .4rem .45rem .6rem; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: .3rem; transition: background .2s }
+.when { align-self: start; min-height: 1.6rem; padding: 0 .3rem; margin-left: -.3rem; border: 0; border-radius: 4px; font-size: .86rem; font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums } .chips { display: flex; flex-wrap: wrap; gap: .1rem .2rem }
+.chip { min-height: 1.55rem; padding: 0 .42rem; border-width: 1.5px; border-color: transparent; border-radius: 4px; font-size: .9rem; font-weight: 500; color: var(--lead); position: relative; font-stretch: 82%; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis }
+.chip.wait { border-color: var(--ink); color: var(--ink); font-weight: 750 } .chip.done { background: var(--lead); color: var(--paper); font-weight: 700 } .chip.pin { text-decoration: underline dotted } .chip[aria-pressed=true] { background: var(--ink); color: var(--paper) }
+.rest { font-size: .86rem; color: var(--soft); padding: .2rem .3rem }
+.put { min-height: 2.1rem; padding: 0 .5rem; font-size: .92rem; justify-content: center; border-radius: 4px; width: 100% }
+.cell.shut { background: var(--tint) }
+.choosing .chip:not([aria-pressed=true]) { opacity: .6 } .good { background: var(--lead) } .good .when, .good .chip { color: var(--paper) } .good .put { background: var(--paper); color: var(--lead); border-color: var(--paper) } .bad { background: var(--tint) } .bad .put, .same .put { border-color: var(--line) } .no .put, .home .put { border-color: transparent; background: none; color: var(--soft); cursor: default } .cell.no { background: repeating-linear-gradient(135deg, transparent 0 7px, var(--tint) 7px 9px) }
+.crowd { display: grid; gap: .5rem; margin-bottom: 1rem } .take { grid-column: 1 / -1; display: grid; gap: .8rem; border-top: 1.5px solid var(--line); padding-top: 1.8rem }
+.bubbles { display: flex; flex-wrap: wrap; gap: .3rem } .bubbles i { width: 1.35rem; font-size: .62rem; transition: background .35s calc(var(--n) * 9ms), color .35s calc(var(--n) * 9ms), border-color .35s calc(var(--n) * 9ms) } .bubbles .gone { background: linear-gradient(120deg, transparent 20%, var(--rub) 45%, transparent 80%) } .bubbles .new { outline: 2px solid var(--ink); outline-offset: 1px }
+.two { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--gap) } .two .row { margin-top: .8rem } .who { display: grid; gap: .5rem; align-content: start } .who ul { list-style: none; padding: 0; margin-bottom: .8rem } .who li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); padding: .25rem 0 } .who span { font-variant-numeric: tabular-nums; font-weight: 650 }
+
+@media (max-width: 1080px) { .meter { display: flex; align-items: center; gap: .7rem; position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 2px solid var(--ink); padding: .45rem 0; font-variant-numeric: tabular-nums } .meter b { font-size: 1.4rem; min-width: 2.2ch } .track { flex: 1; height: .9rem; border: 1.5px solid var(--line) } .track span { display: block; height: 100%; background: var(--lead); transform-origin: left; transform: scaleX(var(--w)); transition: transform .5s cubic-bezier(.16, 1, .3, 1) } .crowd, .step, .board { scroll-margin-top: 4rem } .work { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 760px) {
+  .open, .boxes, .two { grid-template-columns: minmax(0, 1fr) } .sheet { justify-self: start; padding: 1rem 1.1rem } .sheet .line:nth-child(n+6) { display: none }
+  /* on a phone the week turns: one row per day, times across */
+  .week { grid-template-columns: repeat(var(--times), minmax(5.6rem, 1fr)); grid-template-rows: none; grid-auto-rows: auto } .day { grid-column: 1 / -1; grid-row: calc(var(--d) * 2 - 1); border-bottom: 1px solid var(--line); background: var(--tint) } .cell { grid-column: var(--t); grid-row: calc(var(--d) * 2) }
+  .chip { min-height: 2.2rem } .evidence table, .evidence tbody, .evidence tr, .evidence td, .evidence th { display: block; width: auto } .evidence thead { display: none } .evidence tr { padding: .9rem 0; border-bottom: 1px solid var(--line) } .evidence th, .evidence td { border: 0; padding: .15rem 0 } .evidence tbody th { width: auto; font-weight: 700 } .evidence td::before { content: 'Move ten exams'; font-size: .9rem; color: var(--soft) } .evidence td:last-child::before { content: 'Swap two whole times' }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important } .sheet i.moves { background: var(--rub); color: var(--ink) } }
+@media (forced-colors: active) { i.on, .step.on .dot, .chip.done { forced-color-adjust: none } }
+@media print { header, .rules, .hint, .no, .row, .tool, body::before { display: none !important } }

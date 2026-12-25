@@ -1,0 +1,40 @@
+name: Virtual phones
+on: { workflow_dispatch: { inputs: { iphone: { type: boolean, default: true } } } }
+concurrency: { group: phones, cancel-in-progress: true }
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: npm ci && npm test && npm run build
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - run: python3 phones/phones.py android.txt 3 &
+      - uses: reactivecircus/android-emulator-runner@v2
+        with: { api-level: 34, target: google_apis, arch: x86_64, profile: pixel_6, ram-size: 4096M, disable-animations: true, script: bash phones/android.sh }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: android, path: 'shots/' }
+  iphone:
+    if: inputs.iphone
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: npm ci && npm test && npm run build
+      - run: |
+          mkdir -p shots; python3 phones/phones.py iphone.txt 2 & SERVER=$!
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; r=[(k,x) for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')]; k,x=sorted(r,key=lambda t:t[0])[-1]; print(x['udid']); print(k.split('.')[-1],x['name'],file=sys.stderr)")
+          xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b > /dev/null; sleep 5
+          shot() { for try in 1 2 3 4; do xcrun simctl openurl "$ID" "$1" && break; sleep 20; done; sleep "${3:-8}"; xcrun simctl io "$ID" screenshot "shots/iphone-$2.png" 2> /dev/null; }
+          shot "http://localhost:8095/blank.html" warm-up 10 # a slow first start made the script open the page twice
+          shot "http://localhost:8095/?run" start 15; CODE=0; bash phones/wait.sh iphone.txt 300 || CODE=1
+          for v in sample pick letter; do shot "http://localhost:8095/?$v" $v; bash phones/seen.sh iphone.txt $v || CODE=1; sleep 3; xcrun simctl io "$ID" screenshot "shots/iphone-$v.png" 2> /dev/null; done
+          grep -E '^(SHOWN|PAGE ERROR)' iphone.txt; ! grep -q 'PAGE ERROR' iphone.txt || CODE=1; exit $CODE
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: iphone, path: 'shots/' }
