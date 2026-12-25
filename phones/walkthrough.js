@@ -14,7 +14,7 @@ export default async function walk(slow = 1, step = () => {}) {
   const run = async (name, f) => { await step(name); await f(); fits(); log.push(name) }
   const WEEK = 'Exam\tDate\tStart\nMaths\t1 June 2027\t09:00\nArt\t1 June 2027\t13:00\nMusic\t1 June 2027\t17:00\nLaw\t2 June 2027\t09:00\n', WHO = 'Class\tStudents\tExams\nYear 1\t120\tMaths; Art; Music\nYear 2\t30\tLaw; Music\n'
 
-  await run('opening page', async () => { need(h1().startsWith('Three exams'), 'no heading'); need((await document.fonts.load('700 20px Archivo')).length, 'the font is missing') })
+  await run('opening page', async () => { need(h1().startsWith('Three exams'), 'no heading'); need((await document.fonts.load('700 20px Archivo')).length, 'the font is missing'); for (const q of ['body', 'h1', 'button.main']) need(getComputedStyle(one(q)).fontFamily.startsWith('Archivo'), q + ' uses ' + getComputedStyle(one(q)).fontFamily) })
   await run('sample: five moves, nobody left', async () => { await tap(button('Try a sample'), 'sample'); await until(() => one('.steps'), 'steps'); need(h1() === 'Move these 5 exams and nobody has three exams in one day.', h1()); need(over() === 130, 'starts at ' + over()); need(all('.bubbles .on').length === 130, 'bubbles') })
   await run('each step rubs out the right number', async () => { for (const [i, n] of [80, 56, 35, 17, 0].entries()) { await tap(all('.dot')[i], 'step ' + (i + 1)); need(over() === n, `after step ${i + 1}: ${over()}`); need(all('.bubbles .on').length === n, 'bubbles after step ' + (i + 1)) } need(all('.chip.done').length === 5, 'moved exams in the week') })
   await run('going back works', async () => { await tap(all('.dot')[0], 'step 1'); need(over() === 130 && !all('.chip.done').length, 'not back to the start') })

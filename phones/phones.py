@@ -10,7 +10,7 @@ if (location.search.includes('run')) navigator.locks.request('walk', { ifAvailab
   if (!only) return send('second copy, left alone');
   await send('started on ' + navigator.userAgent + ' ' + innerWidth + 'x' + innerHeight); await nap(500);
   await send('RESULT ' + await (await import('./walkthrough.js')).default(SLOW, n => send(`STEP ${n}`).catch(() => {})));
-}).catch(e => send('RESULT FAILED ' + e.stack));
+}).catch(e => send('RESULT FAILED ' + e.message + ' ' + e.stack));
 else if (location.search) (async () => { // shows one screen for its picture, and says when it is showing
   const part = location.search.slice(1), press = (t) => [...document.querySelectorAll('button')].find(b => b.textContent.startsWith(t)).click(); while (!document.querySelector('h1')) await nap(200);
   press('Try a sample'); await nap(300); document.querySelectorAll('.dot')[2].click(); await nap(700);

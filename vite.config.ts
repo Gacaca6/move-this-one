@@ -18,4 +18,4 @@ const oneFile: Plugin = {
     page.source = html
   },
 }
-export default defineConfig({ base: './', build: { assetsInlineLimit: 1e8, cssCodeSplit: false, chunkSizeWarningLimit: 2000 }, plugins: [oneFile] })
+export default defineConfig({ base: './', build: { assetsInlineLimit: 1e8, cssCodeSplit: false, cssMinify: false /* the minifier writes a font rule that browsers reject */, chunkSizeWarningLimit: 2000 }, plugins: [oneFile] })
