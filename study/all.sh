@@ -7,3 +7,5 @@ rm -rf results
 printf '%s\n' fal08 spr09 fal09 spr10 fal10 spr11 fal11 spr12 fal12 | xargs -P 3 -I{} node study.ts {} > log.txt
 cut -c1-20 log.txt; rm log.txt
 node summary.ts
+printf '%s\n' fal08 spr09 fal09 spr10 fal10 spr11 fal11 spr12 fal12 | xargs -P 3 -I{} node survey.ts {}
+node survey-summary.ts

@@ -28,7 +28,7 @@ We tested it on [real exam enrolments from Purdue University](https://www.unitim
 - **Short lists mislead:** lists of 1,000 random students pointed to a swap that made things worse 11 times in 100. So the page warns about short lists.
 - Another program, written separately in Python, counted one full term again from the same files and got the same numbers at every step.
 
-Results are in [`study/results`](study/results). To repeat them (about 3 minutes): `sh study/all.sh`.
+Results are in [`study/results`](study/results). To repeat them (about 5 minutes): `sh study/all.sh`.
 
 ## How it works
 
