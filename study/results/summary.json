@@ -1,0 +1,410 @@
+{
+ "ordinary day": {
+  "timetables": 27,
+  "terms": 9,
+  "before": {
+   "low": 1693,
+   "typical": 2075,
+   "high": 2667
+  },
+  "oneMove": {
+   "fewer": {
+    "low": 15,
+    "typical": 76,
+    "high": 214
+   },
+   "percent": {
+    "low": 0.8,
+    "typical": 3.9,
+    "high": 10.4
+   },
+   "seatsChanged": {
+    "low": 29,
+    "typical": 159,
+    "high": 296
+   },
+   "newlyOverloaded": {
+    "low": 0,
+    "typical": 0,
+    "high": 22
+   }
+  },
+  "fiveMoves": {
+   "fewer": {
+    "low": 68,
+    "typical": 207,
+    "high": 441
+   },
+   "percent": {
+    "low": 3.7,
+    "typical": 11.2,
+    "high": 21.4
+   },
+   "seatsChanged": {
+    "low": 275,
+    "typical": 569,
+    "high": 929
+   },
+   "newlyOverloaded": {
+    "low": 0,
+    "typical": 6,
+    "high": 24
+   }
+  },
+  "tenMoves": {
+   "fewer": {
+    "low": 126,
+    "typical": 272,
+    "high": 517
+   },
+   "percent": {
+    "low": 6.8,
+    "typical": 14.2,
+    "high": 25.1
+   },
+   "seatsChanged": {
+    "low": 683,
+    "typical": 892,
+    "high": 1405
+   },
+   "newlyOverloaded": {
+    "low": 0,
+    "typical": 10,
+    "high": 25
+   }
+  },
+  "oneSwap": {
+   "fewer": {
+    "low": 60,
+    "typical": 171,
+    "high": 382
+   },
+   "percent": {
+    "low": 3.1,
+    "typical": 9.3,
+    "high": 18.3
+   },
+   "exams": {
+    "low": 113,
+    "typical": 135,
+    "high": 159
+   },
+   "seatsChanged": {
+    "low": 6910,
+    "typical": 8546,
+    "high": 10165
+   },
+   "newlyOverloaded": {
+    "low": 163,
+    "typical": 288,
+    "high": 382
+   }
+  }
+ },
+ "ordinary h24": {
+  "timetables": 27,
+  "terms": 9,
+  "before": {
+   "low": 4249,
+   "typical": 4980,
+   "high": 5804
+  },
+  "oneMove": {
+   "fewer": {
+    "low": 41,
+    "typical": 140,
+    "high": 228
+   },
+   "percent": {
+    "low": 0.8,
+    "typical": 2.7,
+    "high": 4.8
+   },
+   "seatsChanged": {
+    "low": 58,
+    "typical": 162,
+    "high": 296
+   },
+   "newlyOverloaded": {
+    "low": 0,
+    "typical": 0,
+    "high": 9
+   }
+  },
+  "fiveMoves": {
+   "fewer": {
+    "low": 139,
+    "typical": 317,
+    "high": 523
+   },
+   "percent": {
+    "low": 2.7,
+    "typical": 6.3,
+    "high": 11.6
+   },
+   "seatsChanged": {
+    "low": 446,
+    "typical": 630,
+    "high": 873
+   },
+   "newlyOverloaded": {
+    "low": 1,
+    "typical": 10,
+    "high": 29
+   }
+  },
+  "tenMoves": {
+   "fewer": {
+    "low": 240,
+    "typical": 425,
+    "high": 679
+   },
+   "percent": {
+    "low": 4.6,
+    "typical": 8.5,
+    "high": 15
+   },
+   "seatsChanged": {
+    "low": 767,
+    "typical": 1053,
+    "high": 1446
+   },
+   "newlyOverloaded": {
+    "low": 8,
+    "typical": 21,
+    "high": 47
+   }
+  },
+  "oneSwap": {
+   "fewer": {
+    "low": 132,
+    "typical": 287,
+    "high": 474
+   },
+   "percent": {
+    "low": 2.7,
+    "typical": 5.7,
+    "high": 9.6
+   },
+   "exams": {
+    "low": 109,
+    "typical": 132,
+    "high": 154
+   },
+   "seatsChanged": {
+    "low": 7266,
+    "typical": 8310,
+    "high": 10161
+   },
+   "newlyOverloaded": {
+    "low": 262,
+    "typical": 632,
+    "high": 790
+   }
+  }
+ },
+ "careful day": {
+  "timetables": 27,
+  "terms": 9,
+  "before": {
+   "low": 381,
+   "typical": 595,
+   "high": 745
+  },
+  "oneMove": {
+   "fewer": {
+    "low": 1,
+    "typical": 3,
+    "high": 10
+   },
+   "percent": {
+    "low": 0.3,
+    "typical": 0.6,
+    "high": 1.6
+   },
+   "seatsChanged": {
+    "low": 11,
+    "typical": 64,
+    "high": 171
+   },
+   "newlyOverloaded": {
+    "low": 0,
+    "typical": 0,
+    "high": 4
+   }
+  },
+  "fiveMoves": {
+   "fewer": {
+    "low": 5,
+    "typical": 11,
+    "high": 21
+   },
+   "percent": {
+    "low": 1.1,
+    "typical": 1.9,
+    "high": 3.3
+   },
+   "seatsChanged": {
+    "low": 149,
+    "typical": 278,
+    "high": 518
+   },
+   "newlyOverloaded": {
+    "low": 0,
+    "typical": 2,
+    "high": 7
+   }
+  },
+  "tenMoves": {
+   "fewer": {
+    "low": 10,
+    "typical": 17,
+    "high": 27
+   },
+   "percent": {
+    "low": 2,
+    "typical": 2.9,
+    "high": 4.5
+   },
+   "seatsChanged": {
+    "low": 303,
+    "typical": 500,
+    "high": 807
+   },
+   "newlyOverloaded": {
+    "low": 0,
+    "typical": 2,
+    "high": 7
+   }
+  },
+  "oneSwap": {
+   "fewer": {
+    "low": 0,
+    "typical": 0,
+    "high": 0
+   },
+   "percent": {
+    "low": 0,
+    "typical": 0,
+    "high": 0
+   },
+   "exams": {
+    "low": 109,
+    "typical": 130,
+    "high": 151
+   },
+   "seatsChanged": {
+    "low": 6817,
+    "typical": 8231,
+    "high": 10212
+   },
+   "newlyOverloaded": {
+    "low": 0,
+    "typical": 0,
+    "high": 0
+   }
+  }
+ },
+ "careful h24": {
+  "timetables": 27,
+  "terms": 9,
+  "before": {
+   "low": 2907,
+   "typical": 3503,
+   "high": 4336
+  },
+  "oneMove": {
+   "fewer": {
+    "low": 27,
+    "typical": 70,
+    "high": 158
+   },
+   "percent": {
+    "low": 0.7,
+    "typical": 2.3,
+    "high": 4.8
+   },
+   "seatsChanged": {
+    "low": 42,
+    "typical": 156,
+    "high": 208
+   },
+   "newlyOverloaded": {
+    "low": 0,
+    "typical": 0,
+    "high": 13
+   }
+  },
+  "fiveMoves": {
+   "fewer": {
+    "low": 99,
+    "typical": 220,
+    "high": 498
+   },
+   "percent": {
+    "low": 3,
+    "typical": 5.7,
+    "high": 14.7
+   },
+   "seatsChanged": {
+    "low": 257,
+    "typical": 473,
+    "high": 702
+   },
+   "newlyOverloaded": {
+    "low": 0,
+    "typical": 6,
+    "high": 21
+   }
+  },
+  "tenMoves": {
+   "fewer": {
+    "low": 154,
+    "typical": 282,
+    "high": 601
+   },
+   "percent": {
+    "low": 4.7,
+    "typical": 7.6,
+    "high": 17.8
+   },
+   "seatsChanged": {
+    "low": 538,
+    "typical": 895,
+    "high": 1277
+   },
+   "newlyOverloaded": {
+    "low": 1,
+    "typical": 14,
+    "high": 39
+   }
+  },
+  "oneSwap": {
+   "fewer": {
+    "low": 4,
+    "typical": 137,
+    "high": 347
+   },
+   "percent": {
+    "low": 0.1,
+    "typical": 3.5,
+    "high": 11.6
+   },
+   "exams": {
+    "low": 109,
+    "typical": 135,
+    "high": 183
+   },
+   "seatsChanged": {
+    "low": 7464,
+    "typical": 8728,
+    "high": 12233
+   },
+   "newlyOverloaded": {
+    "low": 94,
+    "typical": 242,
+    "high": 716
+   }
+  }
+ }
+}

@@ -1,0 +1,4 @@
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+const dir = new URL('results/', import.meta.url), rows = readdirSync(dir).filter((f) => /^survey-(fal|spr)/.test(f)).flatMap((f) => JSON.parse(readFileSync(new URL(f, dir), 'utf8'))) as { size: number; best: number; gains: number[] }[]
+const out = Object.fromEntries([300, 1000, 3000].map((size) => { const r = rows.filter((x) => x.size === size), g = r.flatMap((x) => x.gains.map((y) => y / x.best)), pc = (n: number) => Math.round((100 * n) / g.length); return [size, { lists: g.length, madeThingsWorsePercent: pc(g.filter((x) => x < 0).length), underHalfOfBestPercent: pc(g.filter((x) => x < 0.5).length), averageShareOfBest: Math.round((100 * g.reduce((a, b) => a + b, 0)) / g.length) }] }))
+writeFileSync(new URL('survey-summary.json', dir), JSON.stringify(out, null, 1)); console.log(JSON.stringify(out))

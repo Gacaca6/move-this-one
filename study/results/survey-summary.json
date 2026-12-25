@@ -1,0 +1,20 @@
+{
+ "300": {
+  "lists": 540,
+  "madeThingsWorsePercent": 22,
+  "underHalfOfBestPercent": 59,
+  "averageShareOfBest": 34
+ },
+ "1000": {
+  "lists": 540,
+  "madeThingsWorsePercent": 11,
+  "underHalfOfBestPercent": 43,
+  "averageShareOfBest": 51
+ },
+ "3000": {
+  "lists": 540,
+  "madeThingsWorsePercent": 4,
+  "underHalfOfBestPercent": 20,
+  "averageShareOfBest": 71
+ }
+}
